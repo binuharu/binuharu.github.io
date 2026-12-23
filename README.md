@@ -85,8 +85,11 @@ python3 -m http.server 8000
 
 ## 4. 새 책 추가하기 (초간단 3단계)
 
-1. **표지 준비** — 앞표지 이미지를 `assets/books/`에 JPG로 저장 (긴 변 **700px**, 품질 82).
-   - 전개 표지(뒤+책등+앞)뿐이면 **앞표지 부분만** 잘라 씁니다. (하드커버 6×9는 오른쪽 `6.625 in`, 페이퍼백 8.5×11·8.5×8.5는 오른쪽 `8.625 in` 부분)
+1. **표지 준비** — 앞표지 이미지를 `assets/books/`에 JPG로 저장 (긴 변 **700px**, 품질 85~88, progressive).
+   - 전개 표지(뒤+책등+앞)뿐이면 책이 실제로 보이는 **앞표지 트림 면만** 좌우 대칭으로 잘라 씁니다. **오른쪽 끝에서 `6.625 in` / `8.625 in`을 그대로 자르면 오른쪽 바깥 랩·도련이 남아 내용이 왼쪽으로 치우칩니다.**
+     - 하드커버 6×9 (케이스 래미네이트, FullCover 폭 ≈ 14.04 in): 오른쪽 가장자리에서 **0.5906 in(랩)을 뺀 자리**가 앞 보드 오른쪽 끝입니다. 앞 보드는 오른쪽 끝에서 왼쪽으로 **6.1969 in × 9.2362 in** (446.17 × 664.96 pt) → 470×700 px.
+     - 페이퍼백 8.5×11·8.5×8.5: 바깥 도련 **0.125 in**을 빼고 오른쪽 끝에서 **8.5 in** 폭, 위아래도 각 0.125 in 안쪽 → 541×700 px (정사각은 700×700 px).
+     - 바르게 자르면 제목·프레임의 가로 중심이 이미지 중심과 정확히 맞습니다.
 2. **카드 추가** — `index.html`의 `#books` 안에 `.book-card` 하나를 복사해 제목·시리즈·포맷·표지 경로를 바꾸고, 링크를 `https://www.amazon.com/dp/<ASIN>`으로 맞춥니다.
    - ✅ **KDP Bookshelf에서 `Live`로 확인한 ASIN만** 링크에 넣습니다. 추측·미확인 ASIN 금지.
    - ⏳ 아직 심사 중이면 `.book-card`에 `book-card--soon` 클래스를 더하고, 링크 대신 `<p class="book-link book-link--soon">In review — not yet available</p>`로 두며, `.book-cover` 안에 `<span class="soon-chip">Coming Soon</span>`을 넣습니다. (지금의 #31·#32 카드가 그 예시입니다.)
@@ -96,7 +99,7 @@ python3 -m http.server 8000
 
 ## 5. 유지보수 메모
 
-- **용량 확인**: `du -sh .` — 전체 10MB를 넘지 않게, 가급적 5MB 안팎을 유지합니다(현재 약 3.2MB).
+- **용량 확인**: `du -sh .` — 전체 10MB를 넘지 않게, 가급적 5MB 안팎을 유지합니다(현재 약 3.7MB).
 - **팔레트**: 크림 `#FAF6F0` · 소프트 샌드 `#EFE7DC` · 세이지 `#7A8B7A` · 딥 차콜 `#2C2824` (모두 `style.css` 상단 `:root` 변수).
 - **폰트**: 세리프 헤딩 `Cormorant Garamond`, 본문 `Inter` — `style.css` 맨 위 `@font-face`에서 자체 호스팅.
 - **외부 링크**: Pinterest `https://www.pinterest.com/binuuharuu/`, Amazon은 책별 `/dp/<ASIN>` 링크. Etsy는 오픈 전까지 `Coming Soon` 표시.
